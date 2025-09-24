@@ -1,0 +1,277 @@
+/* Layout */
+#map {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.markerList-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+#fitToMarkersBtn {
+    padding: 4px 10px;
+    background: #0ea5e9;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#fitToMarkersBtn:hover {
+    background: #0284c7;
+}
+
+#markerList {
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    overflow: auto;
+}
+
+#markerList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.marker-item-left {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.marker-item-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.marker-item-sub {
+    font-size: 12px;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.marker-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-small {
+    padding: 6px 8px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-zoom { background: #10b981; color: #fff; }
+.btn-zoom:hover { background: #059669; }
+.btn-delete { background: #bd2828; color: #fff; }
+.btn-delete:hover { background: #c91414; }
+
+/* Estate information styles */
+.estate-info {
+    margin: 8px 0;
+    padding: 8px;
+    background: #f8fafc;
+    border-radius: 4px;
+    border-left: 3px solid #3b82f6;
+}
+
+.estate-price {
+    color: #059669;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.estate-area {
+    color: #7c3aed;
+    font-weight: 500;
+}
+
+/* Marker popup styles */
+.marker-popup {
+    min-width: 250px;
+    max-width: 300px;
+}
+
+.marker-popup-header {
+    font-size: 16px;
+    margin-bottom: 8px;
+    color: #1f2937;
+}
+
+.marker-address {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.marker-coordinates {
+    font-size: 11px;
+    color: #9ca3af;
+    font-family: monospace;
+    margin-bottom: 8px;
+}
+
+.marker-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.delete-btn {
+    padding: 4px 8px;
+    background: #b31818;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #ac1515;
+}
+
+.input-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Section styling */
+.section {
+    margin-bottom: 10px;
+}
+
+.section h4 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input styling */
+input[type="text"], input[type="number"], select {
+    padding: 6px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 12px;
+    margin: 2px;
+}
+
+/* Button styling */
+button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 2px;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Filter section */
+.filter-section {
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+}
+
+.filter-section summary {
+    padding: 4px;
+    background: #e9ecef;
+    border-radius: 3px;
+    margin-bottom: 8px;
+}
+
+.filter-section label {
+    font-size: 12px;
+    font-weight: 500;
+    color: #555;
+    display: inline-block;
+    width: 50px;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.input-container button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.input-container button:hover {
+    background: #0056b3;
+}
+
+.input-container button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.loading {
+    display: none;
+    color: #666;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.error {
+    color: #dc3545;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+}

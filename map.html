@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Test Map</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <!-- Sidebar: Marker list -->
+  <!-- <div id="sidebar">
+      <div class="sidebar-header">
+        <span>Danh sách markers (<span id="markerCount">0</span>)</span>
+        <button id="fitToMarkersBtn" title="Zoom tới tất cả markers">Fit</button>
+      </div>
+      <ul id="markerList"></ul>
+    </div> -->
+
+  <!-- Input container for address -->
+  <div class="input-container">
+    <!-- Manual address input -->
+    <div class="section">
+      <h4>Thêm Marker Thủ Công</h4>
+      <input id="address" type="text" placeholder="Nhập địa chỉ" />
+      <input id="label" type="text" placeholder="Tên marker (tùy chọn)" />
+      <button id="addMarkerBtn">Thêm marker</button>
+    </div>
+
+    <!-- Data loading section -->
+    <div class="section" style="border-top: 1px solid #ddd; margin-top: 15px; padding-top: 15px;">
+      <h4>Dữ Liệu Bất Động Sản</h4>
+
+      <!-- Quick reload -->
+      <div style="margin-bottom: 10px;">
+        <button id="loadDataBtn" style="background: #4CAF50;">🔄 Tải Lại Dữ Liệu</button>
+      </div>
+
+      <!-- Filtering options -->
+      <div class="filter-section" style="margin-top: 10px;">
+        <details closed>
+          <summary style="cursor: pointer; font-weight: bold;">🔍 Bộ Lọc & Giới Hạn</summary>
+          <div style="padding: 10px 0;">
+            <!-- Limit filter -->
+            <div style="margin-bottom: 8px;">
+              <label>Số lượng:</label>
+              <input id="limitInput" type="number" value="100" min="10" max="1000"
+                style="width: 80px; margin-left: 5px;">
+              <span style="font-size: 11px; color: #666; margin-left: 5px;">(10-1000)</span>
+            </div>
+
+            <!-- Price filter -->
+            <div style="margin-bottom: 8px;">
+              <label>Giá (tỉ):</label>
+              <input id="minPriceInput" type="number" placeholder="Từ" step="0.1" style="width: 60px; margin: 0 5px;">
+              <span>-</span>
+              <input id="maxPriceInput" type="number" placeholder="Đến" step="0.1" style="width: 60px; margin: 0 5px;">
+            </div>
+
+            <!-- Provice filter -->
+            <div style="margin-bottom: 8px;">
+              <label for="provinceSelect">Tỉnh/Thành:</label>
+              <select id="provinceSelect" style="margin-left: 5px; width: 180px;">
+                <option value="">-- Chọn tỉnh/thành --</option>
+              </select>
+            </div>
+
+            <!-- Ward filter -->
+            <div style="margin-bottom: 8px;">
+              <label for="wardSelect">Xã/Phường:</label>
+              <select id="wardSelect" style="margin-left: 5px; width: 180px;">
+                <option value="">-- Chọn xã/phường --</option>
+              </select>
+            </div>
+
+            <!-- Street filter -->
+            <div style="margin-bottom: 8px;">
+              <label>Đường:</label>
+              <input id="streetInput" type="text" placeholder="Tên đường" style="margin-left: 5px; width: 150px;">
+            </div>
+
+            <!-- Filter buttons -->
+            <button id="applyFilterBtn" style="background: #2196F3;">Áp Dụng Lọc</button>
+            <button id="clearFilterBtn" style="background: #FF9800; margin-left: 5px;">Xóa Lọc</button>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Control buttons -->
+    <div class="section" style="border-top: 1px solid #ddd; margin-top: 15px; padding-top: 15px;">
+      <button id="deleteAllBtn" style="background: rgb(255, 0, 0);">Xóa tất cả markers</button>
+      <button id="getStatsBtn" style="background: #9C27B0; margin-left: 5px;">Xem Thống Kê</button>
+    </div>
+
+    <!-- Status and loading -->
+    <div id="loading" class="loading">Đang tìm kiếm địa chỉ...</div>
+    <div id="error" class="error">Không tìm thấy địa chỉ. Vui lòng thử lại.</div>
+
+    <!-- Marker list -->
+    <div class="markerList-header">
+      <span>Danh sách markers (<span id="markerCount">0</span>)</span>
+      <button id="fitToMarkersBtn" title="Zoom tới tất cả markers">Fit</button>
+    </div>
+    <ul id="markerList"></ul>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/geocoding.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+
+  <div id="chatbot-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
+  <script>
+    window.tomaiConfig = {
+      client_id: 'D9UJomoQJZhRZFfe6HSTfj',
+      container: 'chatbot-container',
+      position: 'bottom-right'
+    };
+  </script>
+  <script id="chatbox" src="https://aichatbot.softworld.dev/plugins/chatbox-script.js"></script>
+</body>
+
+</html>
